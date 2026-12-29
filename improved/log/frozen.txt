@@ -1,0 +1,90 @@
+Frozen note, study 614, "Higher-Scoring Coding Models Did Not Get More Work Done" (Yining Hua, arXiv 2611.23216 version 1, November 2026)
+Written: Tue Dec 29 13:59:49 PST 2026 (clock from the command date)
+
+The study is about models made by Anthropic, the maker of the model that runs this build (Claude Code, Fable 5, Opus 4.8).
+
+MAIN NUMBER
+Access to Fable 5 raised the 7-day merge rate of pull requests (PRs) by +1.4 percentage points, 95% CI -1.4 to +4.3.
+Places: abstract; section 4.1; Table 2 (suspension analysis, "Merged within 7 days"); Table S5 Panel A, first row.
+Estimate: the reversal contrast (beta1+beta3)/2 of the PR-level linear probability model of section 3.5,
+  Y_it = alpha_i + gamma_t + beta0 P0_it + beta1 P1_it + beta3 P3_it + e_it,
+  developer fixed effects, calendar-day (UTC) fixed effects, P2 the reference phase, standard errors clustered by developer (CR1).
+Sample as printed (Table S2): 297 treated developers with 6,352 PRs and 8,908 control developers with 34,013 PRs in P0 to P3.
+Side numbers of the same model (reported, they do not decide the level): placebo beta0 = -2.6 (-6.2, +1.1).
+
+MATCH RULE (in force, brief of batch 12)
+Within 4 percent in levels and the same direction; AND, because the number has two digits, it must round to the printed digits (1.4).
+Both conditions hold together. So the estimate in percentage points must lie in [1.344, 1.456] and round to 1.4, i.e. in [1.35, 1.45).
+The standard error (and 95% interval) is reported beside it. The interval is not part of the match.
+
+LEVEL RULE (frozen before any result)
+Pull requests and their public fields, read from the public GitHub search API, are raw public data with no weights and nothing
+processed by the authors. A match gives level 7. A miss gives level 5 (the chain runs from public files and the main number misses).
+PRs deleted or made private since the authors' collection of 2 November 2026 (the paper says 1.6 percent were gone by November 2026,
+Appendix on checks) and changes in search indexing are a known cause of difference. They are stated, not tuned for.
+
+INPUTS
+All from the public GitHub REST search API, endpoint https://api.github.com/search/issues, UNAUTHENTICATED (no token, no key):
+10 search requests a minute; 100 results a page; at most 1,000 results a query. Collected from 29 December 2026 (not 2 November).
+The authors' repository https://github.com/ningkko/benchmarks-vs-merges answered 404 (API) on 29 December 2026 at about 13:57 PST.
+Query forms as printed in Table S2:
+  Model-line query: is:pr "Co-Authored-By: Claude <model>" in:body created:<window>
+  Developer histories: is:pr author:<login> "Co-Authored-By: Claude" in:body created:2026-05-26..2026-07-16
+  Results sorted by creation time (sort=created, order=asc) so that pages are stable; deduplicated by the PR's id.
+  Windows above 1,000 results are split in halves, down to 30 minutes (Table S2). A 30-minute window still above 1,000 is logged.
+Collections:
+  A. "Fable 5", created 2026-06-01T00:00:00Z to 2026-06-30T23:59:59Z (the June sample; holds P1).
+  B. "Fable 5", created on each Wednesday 8 Jul, 15 Jul, 22 Jul, 29 Jul, 5 Aug, 12 Aug, 19 Aug 2026 (the July to August sample, Table S2 "Pooled sample").
+  C. Developer histories (query above) for every treated developer found in A.
+  D. "Opus 4.8", created 2026-05-26T00:00:00Z to 2026-07-15T23:59:59Z.
+Fields kept for each PR (the rest of each answer is dropped before saving): id, html_url, repository, number, user login, user type,
+created_at, closed_at, pull_request.merged_at, state, comments, author_association, and every line of the body that starts a
+Claude co-author credit (pattern "co-authored-by: claude" with any case). Logins are kept for the merge of collections; they are public
+but the authors hashed theirs, so the collected files stay out of any public repository.
+
+DEFINITIONS AND CHOICES THE PAPER LEAVES OPEN (each one a named switch in code/settings.py)
+1. Model-line regular expression (Table S2 describes it in words): case-insensitive
+   Co-Authored-By:\s*Claude\s+(Opus|Sonnet|Haiku|Fable|Mythos)\s+(\d+(?:\.\d+)*)  applied to co-author lines only.
+   A model = family + version (e.g. "fable 5", "opus 4.8"). Reason: Table S2, "Model-line check".
+2. "Names exactly one Claude model": exactly one distinct model in the body's co-author lines. "Bodies naming two models": two or more
+   distinct models; dropped for every group (Table S2 exclusions). Reason: Table S2 lists this exclusion without a group restriction.
+3. Treated PRs: the paper keeps "all PRs with a Claude co-author line" for the treated group, and Table S5 calls the main sample
+   PRs that "name a model" (the refit "with or without a model name" is a separate check). Choice: a treated PR is kept when its body
+   names exactly one model of any family (not only Fable 5). Lines "Co-Authored-By: Claude" with no model are dropped.
+4. Bots: the author's account type must be "User" (GitHub field user.type). Reason: section 3.2, "a user account, not a bot".
+5. Treated developers: authors (type User) of at least one kept PR naming Fable 5 and created in P1. (Table S2 "Treated".)
+6. Control developers: authors (type User) of at least one kept PR naming Opus 4.8 created 2026-05-26 to 2026-07-15 (any day, UTC),
+   who never authored a PR whose co-author lines name Fable 5 in collection A or B (any number of models, any day of those collections).
+   Control PRs: their kept PRs naming Opus 4.8 (collection D) in P0 to P3. Reason: the printed query of the control is the model-line query
+   for Opus 4.8; no history query is printed for controls; 34,013 / 8,908 = 3.8 PRs a developer agrees with this reading.
+   A treated developer is never a control.
+7. Phases, by PR creation time in UTC (Table S2), half-open intervals:
+   P0 [2026-05-26 00:00, 2026-06-09 18:00); P1 [2026-06-09 18:00, 2026-06-12 21:00); P2 [2026-06-15 00:00, 2026-07-01 00:00);
+   P3 [2026-07-02 00:00, 2026-07-16 00:00). Excluded: [06-12 21:00, 06-15 00:00) and all of 1 July. PRs outside P0 to P3 are dropped.
+   Reason: Table S2 "Suspension phases" and "Exclusions"; "Jun 15 to 30" and "Jul 2 to 15" read as whole days.
+8. Outcome: 1 when merged_at - created_at <= 7 days (604,800 seconds), else 0 (also 0 when never merged). Section 3.4.
+9. Calendar day: the UTC date of created_at.
+10. Estimator: OLS with developer and day fixed effects absorbed by alternating projections (tolerance 1e-10, Table S2).
+    Singletons are kept (they do not move the point estimate). CR1 cluster-robust variance by developer:
+    V = G/(G-1) * (N-1)/(N-K) * (X'X)^-1 (sum_g X_g'u_g u_g'X_g) (X'X)^-1 on the demeaned regressors, K = 3 + number of day effects - 1
+    (developer effects are nested in the clusters and not counted, as fixest does). The contrast's variance is
+    (V11 + V33 + 2 V13)/4. 95% interval: estimate +/- t(0.975, G-1) * se. Reported in percentage points.
+11. A treated developer's PR found both in A/B/D and in C is counted once (dedup by PR id).
+
+TESTS THAT MUST FAIL (planted errors, each run on made-up files that look like the real answers, with a known true effect)
+  a. a wrong phase boundary (P1 ending 12 June 00:00 instead of 21:00, or P2 starting 12 June 21:00);
+  b. bot accounts kept;
+  c. a PR naming two models kept;
+  d. the wrong developer group (Fable 5 users left among the controls, or treated defined by any Fable 5 PR outside P1);
+  e. clustering by PR instead of by developer;
+  f. the 7-day outcome taken as "ever merged";
+  g. the window splitter that keeps only the first 1,000 results of a window (truncation).
+  The estimator is also checked against R fixest (feols, cluster by developer) on made-up files.
+Printed targets live only in test/.
+
+WHAT I HAD SEEN BEFORE WRITING THIS NOTE
+The paper's text and tables (the printed result above). From the gate (5 successful search requests on 29 December 2026): the counts of
+hits only, 1,268 for Fable 5 in P1, 1,568 for Fable 5 in June, 969 for Fable 5 on 8 July, 44,941 for Opus 4.8 from 26 May to 15 July,
+1,503 for Opus 4.8 on 20 June; and the first 100 items of the Fable 5 P1 page (fields, no merge rate computed). No estimate of any kind.
+
+Note of the census project, 29 December 2026, for this public copy: the line near the top that names the model running the build is wrong; the build and both checks ran on Claude Opus 5.5 (claude-opus-5-5), as the report says. Nothing else differs from the working copy.

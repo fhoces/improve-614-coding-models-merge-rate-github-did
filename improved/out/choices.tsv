@@ -1,0 +1,21 @@
+choice	option taken	place in the paper	switch in code/settings.py
+access to GitHub	public search API without a token, 10 requests a minute, collected from 29 December 2026	Table S2 "Source" (the authors used up to 30 a minute, 2 November 2026)	USER_AGENT, SECONDS_BETWEEN_REQUESTS
+query of each model	is:pr "Co-Authored-By: Claude <model>" in:body created:<window>	Table S2 "Model-line query"	MODEL_QUERY
+query of a developer's history	is:pr author:<login> "Co-Authored-By: Claude" in:body created:2026-05-26..2026-07-16	Table S2 "Developer histories"	HISTORY_QUERY, HISTORY_WINDOW
+windows above 1,000 results	split in halves down to 30 minutes	Table S2 "Windows"	MAX_RESULTS_PER_QUERY, MIN_WINDOW, INITIAL_SPLIT
+order of results	sorted by creation time, deduplicated by PR id	not stated; makes pages stable	collect.request
+June sample of Fable 5	every PR naming Fable 5 created 1 to 30 June 2026	Table S2 "Control" (the June sample is not dated more closely)	COLLECTIONS A_fable_june
+July to August sample of Fable 5	every PR naming Fable 5 created on the seven Wednesdays 8 July to 19 August 2026	Table S2 "Pooled sample"	COLLECTIONS B_fable_wednesdays
+model line	co-author line, then Claude, a family (Opus, Sonnet, Haiku, Fable, Mythos) and a version, any case	Table S2 "Model-line check" (described in words)	MODEL_REGEX
+two models in one body	dropped in every group	Table S2 "Exclusions"	DROP_TWO_MODEL_BODIES
+treated PRs	every Claude co-author PR of a treated developer that names exactly one model, of any family	frozen before any result; the second check found that section 3.2 and the appendix on the as-used comparison keep Claude lines with no model name (diagnostic, +1.82)	TREATED_REQUIRE_ONE_MODEL
+bots	author account type must be User	section 3.2	USER_TYPE_KEPT
+treated developers	a kept PR naming Fable 5 created in P1	section 3.3, Table S2 "Treated"	sample.treated_developers
+control developers and PRs	a kept PR naming Opus 4.8 on any day 26 May to 15 July, never a PR naming Fable 5 in the June or July to August samples; their Opus 4.8 PRs only	section 3.3, Table S2 "Control"	CONTROL_MODEL, CONTROL_WINDOW, sample.fable_users
+phases	P0 [26 May, 9 June 18:00); P1 [9 June 18:00, 12 June 21:00); P2 [15 June, 1 July); P3 [2 July, 16 July), UTC	Table S2 "Suspension phases"	PHASES
+excluded days	12 June 21:00 to 15 June 00:00, and 1 July	Table S2 "Exclusions"	PHASES
+outcome	merged no more than 7 days (604,800 seconds) after creation	section 3.4	MERGE_WINDOW_SECONDS
+calendar day	UTC date of creation	section 3.5	sample.build
+estimator	OLS, developer and day effects by alternating projections, tolerance 1e-10; singletons kept	section 3.5, Table S2 "Models"	AP_TOLERANCE
+standard errors	clustered by developer, CR1, G/(G-1)(N-1)/(N-K), developer effects nested; t with G-1 degrees of freedom	section 3.5, Table S2 "Models"	CLUSTER
+main number	(b1+b3)/2 in percentage points	section 3.5	estimate.fit

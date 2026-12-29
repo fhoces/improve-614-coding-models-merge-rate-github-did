@@ -1,0 +1,7 @@
+__pycache__/
+*.pdf
+*.zip
+improved/inputs/github/
+improved/log/collect.log
+improved/log/collect.pid
+improved/test/work*/

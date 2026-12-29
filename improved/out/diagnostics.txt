@@ -1,0 +1,4 @@
+DIAGNOSTIC treated developers' Claude-line PRs in P0 to P3, by models named: {'one model': 5262, 'no model': 984, 'two or more models': 7}
+DIAGNOSTIC treated developers with no answer to their history search (account refused or gone; their PRs enter only through the model-line samples): 4
+DIAGNOSTIC treated PRs also kept when the Claude line names no model: treated PRs 6217, contrast +1.82 pp (se 1.53), placebo -3.06
+DIAGNOSTIC controls excluded by Fable 5 PRs of 10 and 11 June only (not all of June): control developers 8559, PRs 32559, contrast +1.75 pp (se 1.52)

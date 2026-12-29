@@ -1,0 +1,2 @@
+clean code on made-up files: PASS 
+  made-up truth sample: N=3885, contrast -0.012686 se 0.037301

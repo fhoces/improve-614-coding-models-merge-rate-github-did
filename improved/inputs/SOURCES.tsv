@@ -1,0 +1,2 @@
+file	public address	date	sha256	note
+github/ (888 pages, listed with their own sha256 in github/MANIFEST.tsv)	https://api.github.com/search/issues (public GitHub REST search API, no token)	2026-12-29	92c4d312e995c05c99cd0a4ecfd11cd00fac5f1cc0c903b2719068224e064c08 (of MANIFEST.tsv)	each page trimmed to the kept fields before saving; the queries are in MANIFEST.tsv; logins are public but kept out of any public repository

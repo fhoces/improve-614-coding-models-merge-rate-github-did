@@ -1,0 +1,9 @@
+MAIN reversal contrast (pp): ours +1.698 (se 1.535) vs printed +1.4 | within 4% band and same direction: False | rounds to 1.4: False | MISS
+side: 95% CI of the contrast (pp): ours -1.31 to +4.71 vs printed -1.4 to +4.3
+side: placebo b0 (pp): ours -2.061 vs printed -2.6 | miss
+side: placebo 95% CI (pp): ours -6.14 to +2.02 vs printed -6.2 to +1.1
+side: treated_developers: ours 291 vs printed 297 (-2.0%)
+side: treated_prs: ours 5262 vs printed 6352 (-17.2%)
+side: control_developers: ours 8540 vs printed 8908 (-4.1%)
+side: control_prs: ours 32404 vs printed 34013 (-4.7%)
+check: estimator check on the collected sample: ours +1.697627 pp (se 1.535151) vs R fixest +1.697627 pp (se 1.535469; fixest drops singleton developers, which leaves the point estimate unchanged) | equal

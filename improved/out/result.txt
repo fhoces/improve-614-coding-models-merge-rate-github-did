@@ -1,0 +1,13 @@
+PRs collected (distinct): 53019
+Treated: 291 developers, 5262 PRs in P0 to P3
+Control: 8540 developers, 32404 PRs in P0 to P3
+Reversal contrast (b1+b3)/2: +1.70 percentage points, se 1.54, 95% CI -1.31 to +4.71
+Placebo b0: -2.06 percentage points, 95% CI -6.14 to +2.02
+cell 0_P0: 4195 PRs, 7-day merge rate 0.917
+cell 0_P1: 796 PRs, 7-day merge rate 0.922
+cell 0_P2: 16217 PRs, 7-day merge rate 0.891
+cell 0_P3: 11196 PRs, 7-day merge rate 0.903
+cell 1_P0: 1372 PRs, 7-day merge rate 0.886
+cell 1_P1: 1421 PRs, 7-day merge rate 0.941
+cell 1_P2: 1300 PRs, 7-day merge rate 0.908
+cell 1_P3: 1169 PRs, 7-day merge rate 0.925
