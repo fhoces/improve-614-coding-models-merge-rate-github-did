@@ -5,8 +5,8 @@
 | Study | Higher-Scoring Coding Models Did Not Get More Work Done |
 | Authors | Yining Hua, 2026 |
 | Version used | arXiv 2611.23216, version 1, November 2026 (https://arxiv.org/abs/2611.23216) |
-| Census score before | 3 of 7: method described in detail; the repository the paper names for its data and code does not open, and no other copy was found |
-| Census score after | 5 of 7: the full chain runs again from raw public data (GitHub pull requests), and the main number misses (+1.7 against +1.4); mark "new collection from GitHub, December 2026" |
+| Census score before | 2 of 6: method described in detail; the repository the paper names for its data and code does not open, and no other copy was found |
+| Census score after | 4 of 6: the full chain runs again from raw public data (GitHub pull requests), and the main number misses (+1.7 against +1.4); mark "new collection from GitHub, December 2026" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 8.25 dollars at API list prices: 5.32 for the searches, the code and its checks and 2.93 for the second check and this repository |
@@ -14,7 +14,7 @@
 The study is about models made by Anthropic, the maker of the model that carried out this improvement.
 
 ## 1. Summary
-The paper promises its hashed pull-request data and its code in a GitHub repository that does not open, so its numbers could not be run again. This repository collects the public pull requests again from the GitHub search API with the paper's printed queries, applies its printed sample rules, and fits its difference-in-differences model. The chain runs end to end from raw public data, but the main estimate is +1.70 percentage points (standard error 1.54) against the printed +1.4, which is a miss under the census rule, so the score is 5.
+The paper promises its hashed pull-request data and its code in a GitHub repository that does not open, so its numbers could not be run again. This repository collects the public pull requests again from the GitHub search API with the paper's printed queries, applies its printed sample rules, and fits its difference-in-differences model. The chain runs end to end from raw public data, but the main estimate is +1.70 percentage points (standard error 1.54) against the printed +1.4, which is a miss under the census rule, so the score is 4.
 
 ## 2. What the authors published
 - The paper (arXiv version 1) prints the search queries, the windows, the phases, the exclusions, the model and the clustering (section 3 and Table S2).
@@ -44,7 +44,7 @@ The paper promises its hashed pull-request data and its code in a GitHub reposit
 ## 6. Choices the paper does not state
 All are in `out/choices.tsv` and `code/settings.py`. The ones that matter most:
 - The model line is read with a pattern written from the paper's description: the co-author line, then Claude, a family (Opus, Sonnet, Haiku, Fable or Mythos) and a version.
-- Treated pull requests are those of a treated developer that name exactly one model, of any family. This was fixed before any result. The paper's own words favor the other reading. Its data section says the treated group keeps every pull request with a Claude co-author line, and its appendix on the as-used comparison says the reversal contrast counts Claude lines with no model name as treated. The treated count of that reading (6,217) is also close to the printed 6,352. It gives +1.82, a miss as well, so the score is 5 under either reading (diagnostics above).
+- Treated pull requests are those of a treated developer that name exactly one model, of any family. This was fixed before any result. The paper's own words favor the other reading. Its data section says the treated group keeps every pull request with a Claude co-author line, and its appendix on the as-used comparison says the reversal contrast counts Claude lines with no model name as treated. The treated count of that reading (6,217) is also close to the printed 6,352. It gives +1.82, a miss as well, so the score is 4 under either reading (diagnostics above).
 - The June sample of Fable 5 is every pull request naming it from 1 to 30 June. The July to August sample is the seven Wednesdays from 8 July to 19 August (the paper's pooled sample).
 - Control pull requests are the controls' pull requests naming Opus 4.8. No history search is printed for the controls.
 - "Jun 15 to 30" and "Jul 2 to 15" are read as whole days in UTC.
