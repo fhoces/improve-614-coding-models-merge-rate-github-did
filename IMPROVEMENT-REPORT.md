@@ -68,3 +68,7 @@ Python 3.11 with numpy 1.26 and scipy 1.13 for the analysis. R 4 with fixest 0.1
 - `test/estimator_real.py`: fixest on the collected sample, a second estimator for the main number.
 - `log/`: the note frozen before any result.
 - `inputs/`: the list of sources only. The collected answers are not here: they hold GitHub user names, which the authors replaced by hash codes. `code/collect.py` collects them again.
+
+## Note of 29 December 2026: the 10 percent match rule
+
+On 29 December 2026 the project lead changed the census project's match rule: a re-run number matches when it is within 10 percent of the printed number and in the same direction. The condition that it also round to the printed digits was dropped, and a printed bound is compared as the printed number. The rules for a match stated in this file are those in force when it was written (within 4 percent, and in some cases rounding to the printed digits). Under the new rule the level of this study, 4 of 6, does not change.
